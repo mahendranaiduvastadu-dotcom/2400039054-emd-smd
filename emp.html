@@ -1,0 +1,49 @@
+ <!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Student Form</title>
+  <style>
+    body{font-family:Arial;margin:20px}
+    .step{display:none}
+    button{margin:5px}
+  </style>
+</head>
+<body>
+  <h3>Student Registration</h3>
+
+  <!-- Step 1 -->
+  <div id="step1" class="step" style="display:block">
+    <label>Name:
+      <input id="name" type="text">
+    </label><br><br>
+    <label>Email:
+      <input id="email" type="email">
+    </label><br><br>
+    <button onclick="next()">Next</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div id="step2" class="step">
+    <p>Summary:</p>
+    <p id="sumName"></p>
+    <p id="sumEmail"></p>
+    <button onclick="back()">Back</button>
+  </div>
+
+<script>
+function next(){
+  document.getElementById("sumName").textContent =
+    "Name: " + document.getElementById("name").value;
+  document.getElementById("sumEmail").textContent =
+    "Email: " + document.getElementById("email").value;
+  document.getElementById("step1").style.display="none";
+  document.getElementById("step2").style.display="block";
+}
+function back(){
+  document.getElementById("step2").style.display="none";
+  document.getElementById("step1").style.display="block";
+}
+</script>
+</body>
+</html>
